@@ -30,6 +30,3 @@
 
 
 
-## Contact
-
-- mayjin@soongsil.ac.kr
