@@ -25,6 +25,18 @@
 - **실행** — 총점을 유형별로 분해해 약점(주관식 17.0%, 오답의 70%가 풀이 없는 즉답)을 찾고, 모델이 만든 풀이 중 정답인 3,901개만 골라 LoRA로 학습했습니다.
 - **성과** — 가장 적은 데이터(3,901개)로 최고 점수를 냈습니다. 데이터를 6,462~10,220개로 늘린 실험 3건은 21~29문항 떨어졌습니다. 재실험에서 유의성이 사라진 경우(p=0.18)는 한계로 발표했습니다.
 
+## 기술적 이슈와 해결 과정
+
+프로젝트마다 가장 오래 붙잡았던 문제입니다. 제목을 누르면 해당 저장소의 기록으로 이동합니다.
+
+- [답변이 토큰 한도에서 잘려 오답 처리되는 문제 — 124문항 → 40문항](https://github.com/Binary-Ah/mmmu-eval-qwen3vl#기술적-이슈와-해결-과정)
+- [1%p 차이가 개선인지 우연인지 가르기 — seed만 바꿔도 59문항이 뒤집힌다](https://github.com/Binary-Ah/mmmu-eval-qwen3vl#기술적-이슈와-해결-과정)
+- [LoRA 학습 뒤 점수가 급락한 원인 — 학습 형식과 평가 형식의 불일치](https://github.com/Binary-Ah/mmmu-eval-qwen3vl#기술적-이슈와-해결-과정)
+- [AUROC 0.9995는 성과가 아니라 누수였다 — 섹션을 지워도 남는 암시적 누수](https://github.com/Binary-Ah/mimic-iv-note-leakage#기술적-이슈와-해결-과정)
+- [한국어 리뷰가 10분의 1만 잡히던 문제 — 원문과 번역문이 한 필드에](https://github.com/Binary-Ah/translEAT-data#기술적-이슈와-해결-과정)
+- [부풀려진 R² 0.614 — 예측 시점에 알 수 없는 컬럼 찾기](https://github.com/Binary-Ah/mimic-iv-hf-readmission#기술적-이슈와-해결-과정)
+- [오탐 없는 스캐너를 증명하기 — 한 줄만 다른 코드 짝](https://github.com/Binary-Ah/promptguardlite-eval#기술적-이슈와-해결-과정)
+
 ## Projects
 
 | 역량 | 프로젝트 | 핵심 수치 | 저장소 |
