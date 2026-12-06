@@ -57,7 +57,7 @@
 ## Research
 
 - 서울대학교 Medical AI (IMSI Lab) 학부 연구 인턴 · 2026 여름 ~
-- 숭실대학교 ADSL 학부연구생 (지도: 윤진혁 교수)
+- 숭실대학교 ADSL 학부연구생
 - USC Viterbi IMSC 하계 프로그램 수료 (AI · Data Science) · 2026.07
 
 ## Stack
