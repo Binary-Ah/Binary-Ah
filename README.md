@@ -1,32 +1,53 @@
-# 이진아 (Jina Lee)
+# AI Research Engineer · 멀티모달 모델 파인튜닝 · 평가
 
- 의료 데이터·멀티모달 모델의 **데이터 파이프라인과 평가**를 주로 다룹니다.
+**이진아 (Jina Lee)** · 숭실대학교 AI소프트웨어학부 4학년
 
+가설을 세우고, 실험으로 검증하고, 평가 지표로 판정합니다.
 
+| VLM 정답률 개선 | 논문 | 수상 |
+|:---:|:---:|:---:|
+| **+5.0%p** | **2편** | **4건** |
+| MMMU 61.1% → 66.1% | KSC2025 제1저자 · ICCE 2027 공저 | 최우수 1 · 우수 2 · 장려 1 |
 
-## Stack
+## 대표 프로젝트 — 가설 → 실험 → 검증으로 VLM 정답률을 5.0%p 올린 실험 설계
 
-`Python` `PyTorch` `Hugging Face Transformers / datasets` `vLLM` `scikit-learn` `XGBoost / LightGBM` `Pandas` `OpenCV` `Streamlit` `CUDA / cuDNN (수업)` `Linux GPU 서버` `Git`
+**MMMU 성능 개선 (Qwen3-VL-4B)** · 2026.09 ~ 2026.11 · 4인 팀, 실험 설계와 결과 판정 담당
+→ [Binary-Ah/mmmu-eval-qwen3vl](https://github.com/Binary-Ah/mmmu-eval-qwen3vl) · 팀 레포 [Chaeeun4/MMDL](https://github.com/Chaeeun4/MMDL)
 
-## Featured projects
+| 지표 | Before | After | 변화 |
+|---|:---:|:---:|:---:|
+| MMMU val (900문항) | 61.1% | **66.1%** | +5.0%p · p=0.0015 |
+| MMMU-Pro standard (1,730문항) | 49.7% | **53.8%** | +4.1%p · p=0.0002 |
+| 주관식 문항 (프롬프트 예비 실험) | 17.0% | **39.6%** | +22.6%p |
 
-| 프로젝트 | 한 줄 | 스택 | 링크 |
+- **문제 정의** — 총점 61.1%만으로는 데이터·프롬프트·학습 중 어디에 GPU 시간을 쓸지 정할 수 없었고, 추론 난수만 바꿔도 59문항의 정오가 뒤바뀌었습니다.
+- **전략** — 학습 전에 예비 실험으로 방향을 정하고, McNemar 검정(p<0.05)을 통과한 차이만 개선으로 인정했습니다.
+- **실행** — 총점을 유형별로 분해해 약점(주관식 17.0%, 오답의 70%가 풀이 없는 즉답)을 찾고, 모델이 만든 풀이 중 정답인 3,901개만 골라 LoRA로 학습했습니다.
+- **성과** — 가장 적은 데이터(3,901개)로 최고 점수를 냈습니다. 데이터를 6,462~10,220개로 늘린 실험 3건은 21~29문항 떨어졌습니다. 재실험에서 유의성이 사라진 경우(p=0.18)는 한계로 발표했습니다.
+
+## Projects
+
+| 역량 | 프로젝트 | 핵심 수치 | 저장소 |
 |---|---|---|---|
-| **MMMU Eval Pipeline (Qwen3-VL-4B)** | Qwen3-VL-4B를 공식 설정으로 MMMU-val에 재현하고, 공식 수치와의 차이를 문항 유형·이미지 유형별로 분석. 프롬프트 변경 실험으로 주관식 문항 개선 여부 검증 | vLLM, HF datasets, Python | [Binary-Ah/mmmu-eval-qwen3vl](https://github.com/Binary-Ah/mmmu-eval-qwen3vl) · 팀 레포 [Chaeeun4/MMDL](https://github.com/Chaeeun4/MMDL) |
-| **MIMIC-IV Note Leakage Study** | 퇴원요약지에서 결과를 암시하는 섹션·문장을 단계적으로 제거하며, 모델이 학습하는 피처가 사망 관련 단어에서 임상 피처로 바뀌는 것을 확인 — KSC2025 장려상 (제1저자) | Bio_ClinicalBERT, XGBoost, LR | [Binary-Ah/mimic-iv-note-leakage](https://github.com/Binary-Ah/mimic-iv-note-leakage) |
-| **MIMIC-IV HF Readmission** | 심부전 입원 코호트를 구성해 30일 재입원·재실기간 예측, 대용량 chartevents 청크 처리, 재실기간 모델의 누수 컬럼 제거 | pandas, XGBoost, LightGBM, scikit-learn | [Binary-Ah/mimic-iv-hf-readmission](https://github.com/Binary-Ah/mimic-iv-hf-readmission) |
-| **PromptGuardLite — Eval** | LLM 앱 정적 보안 스캐너의 평가셋(취약/안전 코드 쌍, hold-out 테스트셋) 설계 및 성능 평가 — 2026 AI소프트웨어공모전 우수상 (샘플셋/평가 담당) | Python AST, Streamlit | [Binary-Ah/promptguardlite-eval](https://github.com/Binary-Ah/promptguardlite-eval) |
-| **LSTM Chiplet Thermal Map** | gem5로 칩렛 SoC 성능 지표를 생성하고 LSTM으로 열맵을 예측하는 파이프라인 설계 — 2024 AI반도체 아이디어/설계 경진대회 우수상 (팀장, 3인) | gem5, PyTorch | [Binary-Ah/LSTM-Based-Chiplet-…](https://github.com/Binary-Ah/LSTM-Based-Chiplet-Structure-Thermal-Map-Prediction-System) |
-| **TranslEAT — Data** | LA 식당 Google 리뷰에서 한국어·영어 리뷰의 평점 차이를 집계·검정, 원문/번역문이 섞인 필드를 분리해 한국어 리뷰 누락 문제 해결 — USC IMSC Hackathon 2026 | Python, gzip streaming, 통계 검정 | [Binary-Ah/translEAT-data](https://github.com/Binary-Ah/translEAT-data) · 앱 [14EE4/gmaps-culturate-extension](https://github.com/14EE4/gmaps-culturate-extension) |
-| **CUDA Video Digit Recognition** | 영상에서 YOLO로 숫자를 검출해 cuDNN으로 분류, 추론 병목(매 호출 알고리즘 탐색)을 찾아 제거 — AI가속기 기말 (2인) | YOLO, OpenCV, cuDNN C++ | [Binary-Ah/cuda-video-digit-recognition](https://github.com/Binary-Ah/cuda-video-digit-recognition) |
+| **문제 정의 · 데이터 품질** | **MIMIC-IV Note Leakage** — 퇴원요약지 329,940건에서 예측 결과를 누설하는 문장을 3단계로 제거하며 비교. 섹션을 지워도 남는 암시적 누수를 중요 피처 분석으로 확인 | KSC2025 장려상 · 제1저자 논문 1편 | [mimic-iv-note-leakage](https://github.com/Binary-Ah/mimic-iv-note-leakage) |
+| **평가 데이터 구축** | **PromptGuardLite — Eval** — LLM 앱 보안 스캐너를 검증할 평가셋 설계. 한 줄만 다른 취약·안전 코드 짝 16개 + 미탐 유도 1개, 규칙 튜닝용과 hold-out 분리 | 오탐 0건 · F1 0.941 · 우수상 | [promptguardlite-eval](https://github.com/Binary-Ah/promptguardlite-eval) |
+| **대용량 데이터 분석** | **TranslEAT — Data** — LA 음식점 17,090곳·리뷰 약 350만 건에서 한국어·영어 리뷰의 평점 차이를 같은 가게 안에서 검정 | 한국어 리뷰 1,797 → 17,622건 (파싱 버그 수정) · p=0.001 | [translEAT-data](https://github.com/Binary-Ah/translEAT-data) |
+| **데이터 파이프라인 · 누수 점검** | **MIMIC-IV HF Readmission** — 심부전 입원 57,800건 코호트 구성, 40 GB chartevents 청크 처리, 재실기간 모델의 누수 컬럼 제거 | 부풀려진 R² 0.614 → 0.383 정정 | [mimic-iv-hf-readmission](https://github.com/Binary-Ah/mimic-iv-hf-readmission) |
 
 ## Awards & Publications
 
-- **KSC2025 (한국정보과학회) 학부생 논문 경진대회 장려상** — MIMIC-IV 임상노트 전처리 비교 연구, 포스터 발표 (2025.12, 여수)
-- **2026 AI소프트웨어공모전 우수상** — PromptGuardLite
-- **2025 ICT프로젝트 챌린지 (숭실대 × 렛유인에듀) 최우수상** — RAG 기반 귀농 정책 플랫폼 '물어보농' (RAG 검색 파이프라인, 농Bti 기획·개발) (2025.08.30)
-- **2024 AI반도체 아이디어/설계 경진대회 우수상 (숭실대학교 총장 명의)** — LSTM 기반 칩렛 열맵 예측 (팀장) (2025.01.23)
-- USC Viterbi IMSC SW Pioneer Program 2026 수료 (AI · Data Science) 및 IMSC Hackathon 참가 — TranslEAT (2026.07)
+- **ICCE 2027 채택** — CADNet: Contour and Depth Learning for Bimaxillary Tooth Arrangement (공저, 서울대 Medical AI · IMSI Lab)
+- **KSC2025 (한국정보과학회) 학부생 논문 경진대회 장려상** — MIMIC-IV 임상 텍스트 전처리 전략 비교 연구, 제1저자 (2025.12)
+- **2026 AI소프트웨어공모전 우수상** — PromptGuardLite, 샘플셋·평가 담당
+- **2025 ICT프로젝트 챌린지 (숭실대 × 렛유인에듀) 최우수상** — RAG 기반 귀농 정책 챗봇 '물어보농' (2025.08)
+- **2024 AI반도체 아이디어/설계 경진대회 우수상** — LSTM 기반 칩렛 열맵 예측, 팀장 (2025.01)
 
+## Research
 
+- 서울대학교 Medical AI (IMSI Lab) 학부 연구 인턴 · 2026 여름 ~
+- 숭실대학교 ADSL 학부연구생 (지도: 윤진혁 교수)
+- USC Viterbi IMSC 하계 프로그램 수료 (AI · Data Science) · 2026.07
 
+## Stack
+
+`Python` `PyTorch` `Hugging Face Transformers` `LoRA` `vLLM` `LangChain` `scikit-learn` `XGBoost` `Pandas` `Linux GPU 서버`
