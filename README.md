@@ -48,7 +48,7 @@
 
 ## Awards & Publications
 
-- **ICCE 2027 채택** — CADNet: Contour and Depth Learning for Bimaxillary Tooth Arrangement (공저, 서울대 Medical AI · IMSI Lab)
+
 - **KSC2025 (한국정보과학회) 학부생 논문 경진대회 장려상** — MIMIC-IV 임상 텍스트 전처리 전략 비교 연구, 제1저자 (2025.12)
 - **2026 AI소프트웨어공모전 우수상** — PromptGuardLite, 샘플셋·평가 담당
 - **2025 ICT프로젝트 챌린지 (숭실대 × 렛유인에듀) 최우수상** — RAG 기반 귀농 정책 챗봇 '물어보농' (2025.08)
